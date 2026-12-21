@@ -1,0 +1,14 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/
+runs/
+results/
+*.keras
+*.h5
+*.jpg
+*.jpeg
+*.png
+*.zip
+kaggle.json
+.env

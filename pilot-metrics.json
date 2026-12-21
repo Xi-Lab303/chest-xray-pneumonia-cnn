@@ -1,0 +1,92 @@
+{
+  "status": "exploratory educational pilot; previously inspected test partition; patient separation unverified",
+  "dataset": {
+    "source": "paultimothymooney/chest-xray-pneumonia",
+    "version": 2,
+    "raw_images_canonical_tree": 5856
+  },
+  "run": {
+    "epochs_completed": 3,
+    "threads": 7,
+    "bootstrap_or_external_validation": false,
+    "seed": 42,
+    "threshold_chosen_on": "validation",
+    "threshold": 0.4,
+    "target_sensitivity": 0.9,
+    "validation_candidate_grid": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "requires_nonzero_specificity": true,
+    "fallback_used": false,
+    "target_is_project_constraint_not_clinical": true,
+    "checkpoint_rule": "maximum validation ROC-AUC",
+    "checkpoint_epoch": 3,
+    "software": {
+      "tensorflow": "2.18.1",
+      "numpy": "2.0.2"
+    }
+  },
+  "audit": {
+    "counts": {
+      "train": {
+        "NORMAL": 1072,
+        "PNEUMONIA": 3080
+      },
+      "validation": {
+        "NORMAL": 268,
+        "PNEUMONIA": 770
+      },
+      "exploratory_test": {
+        "NORMAL": 231,
+        "PNEUMONIA": 387
+      }
+    },
+    "exact_decoded_grayscale_duplicates_checked": true,
+    "patient_separation": "unverified",
+    "excluded_count": 32,
+    "original_val_folder_used": false,
+    "test_status": "exploratory; previously inspected",
+    "split_seed": 42
+  },
+  "validation": {
+    "TN": 225,
+    "FP": 43,
+    "FN": 71,
+    "TP": 699,
+    "sensitivity": 0.9077922077922078,
+    "specificity": 0.8395522388059702,
+    "precision": 0.9420485175202157,
+    "accuracy": 0.8901734104046243,
+    "roc_auc": 0.9490065904245009,
+    "average_precision": 0.9824400308336938
+  },
+  "exploratory_test": {
+    "TN": 91,
+    "FP": 140,
+    "FN": 22,
+    "TP": 365,
+    "sensitivity": 0.9431524547803618,
+    "specificity": 0.3939393939393939,
+    "precision": 0.7227722772277227,
+    "accuracy": 0.7378640776699029,
+    "roc_auc": 0.8720762441692674,
+    "average_precision": 0.9282123293744207
+  },
+  "label_encoding": {
+    "0": "NORMAL",
+    "1": "PNEUMONIA"
+  },
+  "confusion_matrix_orientation": "rows=actual, columns=predicted; labels [NORMAL, PNEUMONIA]"
+}
